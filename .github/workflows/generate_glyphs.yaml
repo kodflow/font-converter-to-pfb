@@ -14,7 +14,8 @@ on:
 
 jobs:
   build:
-    if: ${{ github.ref_name != 'main' && github.ref_name != 'develop' }}
+    # By hand too: branches-ignore holds for a push alone.
+    if: ${{ !contains(fromJSON('["main", "develop"]'), github.ref_name) && !startsWith(github.ref_name, 'promote/') }}
     permissions:
         contents: write
     runs-on: ubuntu-latest
